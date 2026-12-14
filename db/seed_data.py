@@ -23,7 +23,33 @@ c.execute('''CREATE TABLE IF NOT EXISTS events (
     location TEXT,
     date TEXT
 )''')
+# creates data tables
+c.execute('''CREATE TABLE IF NOT EXISTS external_events (
+id INTEGER PRIMARY KEY,
+title TEXT NOT NULL,
+date TEXT,
+location TEXT,
+description TEXT
+)''')
 
+c.execute('''CREATE TABLE IF NOT EXISTS api_data (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    date TEXT,
+    location TEXT,
+    time TEXT
+)''')
+
+# sample data to test 
+c.execute(
+    "INSERT INTO external_events (title, date, location, description) VALUES (?, ?, ?, ?)",
+    ("Sample Campus Event", "2026-12-01", "Student center", "Sample Campus event for testing")
+)
+# sample api data
+c.execute(
+    "INSERT INTO api_data (title, date, location, time) VALUES (?, ?, ?, ?)",
+    ("Sample Charlotte Event", "2026-12-05", "Charlotte, NC", "6:00 PM")
+)
 # Create Users Seed Data
 c.execute("INSERT INTO users (name, preferences) VALUES (?, ?)", ("Alice", "Aly"))
 c.execute("INSERT INTO users (name, preferences) VALUES (?, ?)", ("Bob", "art, Bobby"))

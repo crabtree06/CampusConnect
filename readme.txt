@@ -1,0 +1,1 @@
+to use the find local api set the findlocal api key environment variable to a valid api key.

@@ -15,3 +15,21 @@ CREATE TABLE events (
 );
 
 -- Create external scraped events table here
+DROP TABLE IF EXISTS external_events;
+CREATE TABLE external_events (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    date TEXT,
+    location TEXT,
+    description TEXT
+);
+
+-- Create api data table
+DROP TABLE IF EXISTS api_data;
+CREATE TABLE api_data (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    date TEXT,
+    location TEXT,
+    time TEXT
+);

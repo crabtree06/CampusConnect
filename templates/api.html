@@ -10,11 +10,25 @@
         <h1>Student Dashboard</h1>
     </header>
     <main>
-        <p>Welcome back! Here’s what’s happening:</p>
-        <ul>
-            <li>More features coming soon...</li>
-            <li><a href="/events">View Events</a></li>
-        </ul>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Time</th>
+        </tr>
+
+        {% for event in events %}
+        <tr>
+            <td>{{ event['title'] }}</td>
+            <td>{{ event['date'] }}</td>
+            <td>{{ event['location'] }}</td>
+            <td>{{ event['time'] }}</td> 
+        </tr>
+        {% endfor %}
+    </table>
+
+     <p><a href="/events">Back to Campus Events</a></p>
     </main>
 </body>
 </html>
